@@ -1,8 +1,23 @@
+import "./App.css"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Dashboard from "./pages/Dashboard";
+import Products from "./pages/Products";
+import StockEntry from "./pages/StockEntry";
+import History from "./pages/History";
+
 function App() {
   return (
-    <h1 className="text-3xl font-bold text-indigo-600 p-6">
-     Inventory App
-    </h1>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/stock" element={<StockEntry />} />
+          <Route path="/history" element={<History />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
