@@ -1,6 +1,6 @@
 import StatusBadge from "./StatusBadge";
 
-function ProductTable({ products }) {
+function ProductTable({ products, onEdit, onDelete }) {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
       <table className="w-full text-sm text-left">
@@ -27,8 +27,18 @@ function ProductTable({ products }) {
                 <StatusBadge quantity={product.quantity} minStock={product.minStock} />
               </td>
               <td className="px-5 py-3">
-                <button className="text-indigo-600 hover:underline mr-3">Edit</button>
-                <button className="text-red-600 hover:underline">Delete</button>
+                <button
+                  onClick={() => onEdit(product)}
+                  className="text-indigo-600 hover:underline mr-3"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => onDelete(product.id)}
+                  className="text-red-600 hover:underline"
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}

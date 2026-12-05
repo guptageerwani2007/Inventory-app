@@ -1,4 +1,4 @@
-# Inventory Management App
+# InvenTrack - Inventory Management App
 
 A full-stack MERN application for tracking stock levels, managing products and suppliers, and recording stock movements.
 
