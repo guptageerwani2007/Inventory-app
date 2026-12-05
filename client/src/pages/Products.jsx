@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { products as productData } from "../data/products";
+import { useInventory } from "../context/InventoryContext";
 import ProductTable from "../components/ProductTable";
 import ProductForm from "../components/ProductForm";
 
 function Products() {
-  const [products, setProducts] = useState(productData);
+  const { products, setProducts } = useInventory();
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);

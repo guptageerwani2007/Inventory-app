@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { InventoryProvider } from "./context/InventoryContext";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
@@ -7,6 +8,7 @@ import History from "./pages/History";
 
 function App() {
   return (
+  <InventoryProvider>
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
@@ -17,6 +19,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+  </InventoryProvider>
   );
 }
 
